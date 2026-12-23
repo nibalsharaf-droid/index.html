@@ -41,13 +41,20 @@
       font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
     }
 
+    html,
     body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.7;
     }
 
     header {
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
       background: linear-gradient(135deg, rgba(15, 118, 110, 0.88), rgba(17, 94, 89, 0.92)),
                   url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
       color: white;
@@ -58,19 +65,22 @@
     header h1 {
       font-size: 2rem;
       margin-bottom: 12px;
+      overflow-wrap: anywhere;
     }
 
     header p {
       font-size: 1.1rem;
       opacity: 0.95;
       margin-bottom: 26px;
+      overflow-wrap: anywhere;
     }
 
     .btn-whatsapp {
       display: inline-block;
+      max-width: 100%;
       background-color: var(--whatsapp);
       color: white;
-      padding: 14px 30px;
+      padding: 14px 28px;
       border-radius: 30px;
       text-decoration: none;
       font-weight: bold;
@@ -85,9 +95,11 @@
     }
 
     .container {
+      width: 100%;
       max-width: 960px;
       margin: 0 auto;
       padding: 40px 20px;
+      overflow-x: hidden;
     }
 
     h2 {
@@ -99,24 +111,27 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
       gap: 20px;
       margin-bottom: 40px;
     }
 
     .card {
+      min-width: 0;
       background: var(--card);
       padding: 20px;
       border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
       border-top: 4px solid var(--primary);
       overflow: hidden;
     }
 
     .service-img {
       width: 100%;
-      height: 170px;
+      max-width: 100%;
+      height: 180px;
       object-fit: cover;
+      object-position: center top;
       border-radius: 8px;
       margin-bottom: 14px;
       display: block;
@@ -126,19 +141,22 @@
       margin-bottom: 8px;
       font-size: 1.15rem;
       color: var(--primary-dark);
+      overflow-wrap: anywhere;
     }
 
     .card p {
       color: var(--muted);
       font-size: 0.95rem;
+      overflow-wrap: anywhere;
     }
 
     .info-box {
       background: var(--card);
       padding: 28px;
       border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
       margin-bottom: 24px;
+      overflow-wrap: anywhere;
     }
 
     .info-item {
@@ -166,6 +184,7 @@
       background: #e2e8f0;
       color: var(--muted);
       font-size: 0.9rem;
+      overflow-wrap: anywhere;
     }
   </style>
 </head>
@@ -174,7 +193,7 @@
   <header>
     <h1>عيادة الدكتور حسين إبراهيم</h1>
     <p>طب الأسنان التجميلي – سبينة (ريف دمشق)</p>
-    <a href="https://wa.me/963930735310?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%20%D9%81%D9%8A%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%A7%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1%20%D8%AD%D8%B3%D9%8A%D9%86%20%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85" target="_blank" class="btn-whatsapp">احجز موعدك عبر واتساب</a>
+    <a href="https://wa.me/963930735310?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%20%D9%81%D9%8A%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%A7%D9%84%D8%AF%D9%83%D8%AA%D9%88%D8%B1%20%D8%AD%D8%B3%D9%8A%D9%86%20%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85" target="_blank" rel="noopener" class="btn-whatsapp">احجز موعدك عبر واتساب</a>
   </header>
 
   <div class="container">
@@ -207,7 +226,7 @@
       <div class="info-item"><strong>العنوان:</strong> سبينة – موقف أبو عارف</div>
       <div class="info-item">
         <strong>للحجز والاستفسار (واتساب):</strong>
-        <a class="contact-link" href="https://wa.me/963930735310" target="_blank" dir="ltr">0930 735 310</a>
+        <a class="contact-link" href="https://wa.me/963930735310" target="_blank" rel="noopener" dir="ltr">0930 735 310</a>
       </div>
       <div class="info-item"><strong>مواعيد د. حسين إبراهيم:</strong> (سيتم إضافتها بعد التأكيد من الدكتور).</div>
     </div>
